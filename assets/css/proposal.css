@@ -24,6 +24,11 @@
   gap: 80px;
   align-items: start;
 }
+.proposal-services-left {
+  position: sticky;
+  top: 140px;
+  align-self: start;
+}
 .proposal-overline {
   font-size: 11px;
   font-weight: 700;
@@ -48,7 +53,11 @@
   max-width: 380px;
   margin: 0;
 }
-.proposal-services-right { display: flex; flex-direction: column; gap: 32px; }
+.proposal-services-right {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
 .proposal-service-photo { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; }
 .proposal-service-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .proposal-service-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.1); }
@@ -56,127 +65,47 @@
 .svc-num  { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.28); min-width: 24px; letter-spacing: .04em; }
 .svc-name { font-size: 15px; font-weight: 600; color: #fff; }
 
-/* ─ Site preview section ─ */
-.proposal-previews-title { color: #fff; max-width: 700px; margin: 12px 0 12px; }
-.proposal-previews-lead  { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.55); max-width: 640px; margin: 0 0 48px; }
-.proposal-previews-lead em { font-style: normal; color: rgba(255,255,255,.8); }
+/* ─ Site preview section (takt.com-style: text sticky, tall screenshot scrolls) ─ */
+.proposal-previews-title { color: #fff; max-width: 700px; margin: 12px 0 40px; }
 
-.proposal-previews-stack { display: flex; flex-direction: column; gap: 56px; }
-
-.proposal-preview-card { display: flex; flex-direction: column; position: relative; }
-.proposal-preview-window {
-  background: #fff;
+.proposal-sitework {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 64px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.proposal-sitework-media {
+  order: 1;
+  position: relative;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.5);
-  transition: box-shadow .4s ease, outline .3s ease;
-  outline: 2px solid transparent;
-  position: relative;
 }
-.proposal-preview-window.pvw-active {
-  outline-color: #F04E23;
-  box-shadow: 0 0 0 2px #F04E23, 0 28px 70px rgba(240,78,35,.18);
+.proposal-sitework-media img { width: 100%; height: auto; display: block; }
+.proposal-sitework[data-media-side="right"] .proposal-sitework-media { order: 2; }
+.proposal-sitework-content {
+  order: 2;
+  position: sticky;
+  top: 140px;
+  align-self: start;
 }
-.proposal-preview-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: #e6e6e6;
-  border-bottom: 1px solid #d0d0d0;
-}
-.proposal-preview-dots { display: flex; gap: 5px; flex: none; }
-.proposal-preview-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
-.proposal-preview-dots span:nth-child(1) { background: #ed6a5e; }
-.proposal-preview-dots span:nth-child(2) { background: #f4bf4f; }
-.proposal-preview-dots span:nth-child(3) { background: #61c454; }
-.proposal-preview-url {
-  flex: 1;
-  background: #fff;
-  border-radius: 5px;
-  padding: 5px 10px;
-  font-size: 12px;
-  color: #555;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.proposal-preview-ext {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
-  color: #888;
-  flex: none;
-  transition: color .2s, background .2s;
-}
-.proposal-preview-ext:hover { color: #333; background: rgba(0,0,0,.06); }
-.proposal-preview-ext svg { width: 14px; height: 14px; max-width: 14px; display: block; }
+.proposal-sitework[data-media-side="right"] .proposal-sitework-content { order: 1; }
+.proposal-sitework-content h3 { font-size: 32px; line-height: 1.2; font-weight: 700; color: #fff; margin: 0 0 24px; }
+.proposal-sitework-content p { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.55); margin: 0 0 20px; }
+.proposal-sitework-content p:last-child { margin-bottom: 0; }
+.proposal-sitework-content a { color: #F04E23; text-decoration: none; }
+.proposal-sitework-content a:hover { text-decoration: underline; }
 
-.proposal-preview-frame {
-  height: 66vh;
-  min-height: 440px;
-  max-height: 820px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  overscroll-behavior: auto; /* JS sets contain when locked, auto when released */
-  display: block;
-}
-.proposal-preview-frame::-webkit-scrollbar { display: none; }
-.proposal-preview-frame img { width: 100%; height: auto; display: block; }
-
-/* progress bar injected by JS inside .proposal-preview-window */
-.pvw-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(0,0,0,.08);
-  pointer-events: none;
-  z-index: 2;
-}
-.pvw-fill {
-  height: 100%;
-  width: 0%;
-  background: #F04E23;
-  transition: width .12s linear;
-  border-radius: 0 3px 3px 0;
-}
-.pvw-hint {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,.62);
-  color: rgba(255,255,255,.88);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 100px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 1;
-  transition: opacity .35s ease;
-  letter-spacing: .02em;
-}
-.pvw-hint--gone { opacity: 0; }
-
-/* WhatsApp-style stat toast — overlays the preview window itself, fully inset so
-   it never gets clipped by the viewport edge or hidden behind the sticky header */
+/* WhatsApp-style stat toast — fixed to the viewport so it follows the screen
+   instead of scrolling away with the preview window */
 .wa-toast {
-  position: absolute;
-  top: 68px;
-  right: 20px;
-  left: 20px;
+  position: fixed;
+  top: 110px;
+  right: 32px;
   max-width: 360px;
-  margin-left: auto;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.04);
@@ -278,11 +207,14 @@
 /* ─ Mobile ─ */
 @media screen and (max-width: 991px) {
   .proposal-services-grid { grid-template-columns: 1fr; gap: 40px; }
+  .proposal-services-left { position: static; }
   .proposal-services-headline { font-size: 36px; }
   .proposal-services-right { gap: 24px; }
 
-  .proposal-preview-frame { height: 56vh; min-height: 360px; }
-  .pvw-hint { font-size: 11px; padding: 5px 12px; }
+  .proposal-sitework { grid-template-columns: 1fr; gap: 32px; padding: 40px 5%; }
+  .proposal-sitework-media { order: 1 !important; }
+  .proposal-sitework-content { order: 2 !important; position: static; }
+  .proposal-sitework-content h3 { font-size: 26px; }
 
   /* Mobile: reposiciona como notificação nativa fixa no topo */
   .wa-toast {
