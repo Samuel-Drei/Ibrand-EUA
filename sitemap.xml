@@ -5,4 +5,22 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/orcamento.html</loc>
+  </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/projetos/</loc>
+  </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/projetos/txc-querencia.html</loc>
+  </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/projetos/ab-kitchen.html</loc>
+  </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/projetos/champion-tree.html</loc>
+  </url>
+  <url>
+    <loc>https://ibrandmkt.com.br/projetos/alternativa.html</loc>
+  </url>
 </urlset>
