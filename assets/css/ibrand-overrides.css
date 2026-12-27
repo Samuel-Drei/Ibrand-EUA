@@ -38,6 +38,7 @@ html, body { overflow-x: clip; }
 /* ─ Cases section: text on dark background ─ */
 .cases h2,
 .cases .info h2,
+.cases .info h1,
 .cases .info p,
 .cases .info p a,
 .cases .info p strong { color: #fff !important; }
